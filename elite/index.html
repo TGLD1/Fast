@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TGLD ELITE — FASTEK</title>
+<meta name="description" content="TGLD ELITE : parcours complet de 314 notions en HTML, CSS, JavaScript et production Web, avec la méthode Comprendre → Pratiquer → Vérifier → Quiz → Valider → Débloquer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <button id="btn-menu" class="btn-icon only-mobile" aria-label="Ouvrir la navigation">☰</button>
+      <a href="#/" class="brand" data-nav="home">
+        <span class="brand-mark">TGLD</span><span class="brand-sub">ELITE</span>
+      </a>
+      <div class="header-progress">
+        <div class="header-progress-track">
+          <div id="global-progress-fill" class="header-progress-fill"></div>
+        </div>
+        <span id="global-progress-label" class="header-progress-label">0%</span>
+      </div>
+      <select id="lang-switch" class="lang-switch" aria-label="Choisir la langue">
+        <option value="fr">FR</option>
+        <option value="en">EN</option>
+      </select>
+      <a class="fastek-tag" href="https://tgld-fastek.netlify.app/" target="_blank" rel="noopener">by FASTEK</a>
+    </div>
+  </header>
+
+  <div class="layout">
+
+    <!-- ===== SIDEBAR / NAV ===== -->
+    <nav id="sidebar" class="sidebar" aria-label="Modules et notions">
+      <div class="sidebar-scroll" id="sidebar-content">
+        <!-- généré par JS -->
+      </div>
+    </nav>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- ===== MAIN ===== -->
+    <main id="main" class="main" tabindex="-1">
+      <!-- généré par JS selon la route -->
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <span>TGLD ELITE — FASTEK</span>
+    <a href="mailto:tgldivin@gmail.com">tgldivin@gmail.com</a>
+  </footer>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="course-data.js"></script>
+<script src="i18n.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
