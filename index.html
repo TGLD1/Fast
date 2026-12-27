@@ -1,807 +1,105 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FASTEK — IA &amp; Ingénierie Logicielle</title>
-<meta name="description" content="FASTEK conçoit des sites web, applications Android, logiciels sur mesure et solutions d'automatisation. IA & ingénierie logicielle, au Bénin et au-delà.">
-<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-<link rel="stylesheet" href="chatbot.css">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#F7F8FC;
-    --bg-panel:#FFFFFF;
-    --bg-panel-2:#F0F2F8;
-    --grad-a:#EEF0F8;
-    --grad-b:#E8E4F5;
-    --cyan:#0EA5E9;
-    --cyan-dark:#0284C7;
-    --lilas:#7C3AED;
-    --amber:#F5A623;
-    --text:#1A1F2E;
-    --text-dim:#5C6584;
-    --text-dimmer:#8B93A8;
-    --line:rgba(26,31,46,0.08);
-    --line-strong:rgba(26,31,46,0.14);
-    --radius:16px;
-    --font-display:'Sora', sans-serif;
-    --font-body:'Inter', sans-serif;
-    --font-mono:'JetBrains Mono', monospace;
-    --shadow:0 4px 24px rgba(26,31,46,0.06);
-    --shadow-lg:0 12px 40px rgba(26,31,46,0.08);
-  }
-  *{margin:0;padding:0;box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    font-family:var(--font-body);
-    background:var(--bg);
-    color:var(--text);
-    line-height:1.65;
-    overflow-x:hidden;
-  }
-  a{color:inherit;text-decoration:none;}
-  ul{list-style:none;}
-  img{max-width:100%;display:block;}
-  .container{width:100%;max-width:1180px;margin:0 auto;padding:0 24px;}
-  section{position:relative;scroll-margin-top:84px;}
-  .section-pad{padding:100px 0;}
-  h1,h2,h3,h4{font-family:var(--font-display);font-weight:700;line-height:1.15;letter-spacing:-0.01em;color:var(--text);}
-  h2{font-size:clamp(1.85rem,3.4vw,2.55rem);margin-bottom:14px;}
-  h3{font-size:1.2rem;margin-bottom:8px;}
-  p{color:var(--text-dim);}
-  .mono-tag{
-    font-family:var(--font-mono);
-    font-size:0.72rem;
-    letter-spacing:0.14em;
-    text-transform:uppercase;
-    font-weight:600;
-  }
-  .eyebrow{
-    display:inline-flex;align-items:center;gap:10px;
-    font-family:var(--font-mono);
-    font-size:0.74rem;letter-spacing:0.16em;text-transform:uppercase;
-    color:var(--cyan);margin-bottom:16px;font-weight:600;
-  }
-  .eyebrow::before{content:"";width:22px;height:1px;background:var(--cyan);display:inline-block;}
-  .section-head{max-width:640px;margin-bottom:48px;}
-  .section-head.center{margin-left:auto;margin-right:auto;text-align:center;}
-
-  /* ===== Boutons ===== */
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:13px 24px;border-radius:30px;
-    font-weight:600;font-size:0.94rem;
-    font-family:var(--font-body);
-    transition:transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s;
-    border:1px solid transparent;
-    cursor:pointer;
-  }
-  .btn-primary{
-    background:linear-gradient(135deg, var(--cyan), #38BDF8);
-    color:#fff;
-    box-shadow:0 6px 20px rgba(14,165,233,0.28);
-  }
-  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(14,165,233,0.38);}
-  .btn-ghost{
-    border-color:var(--line-strong);
-    color:var(--text);
-    background:var(--bg-panel);
-  }
-  .btn-ghost:hover{border-color:var(--cyan);color:var(--cyan);}
-  .btn:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;}
-
-  /* ===== Header ===== */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:200;
-    background:rgba(247,248,252,0.88);
-    backdrop-filter:blur(12px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-wrap{
-    display:flex;align-items:center;justify-content:space-between;
-    padding:12px 24px;max-width:1180px;margin:0 auto;
-  }
-  .brand img{height:32px;width:auto;display:block;}
-  nav ul{display:flex;gap:30px;}
-  nav a{color:var(--text-dim);font-size:0.92rem;font-weight:500;transition:color .2s;}
-  nav a:hover{color:var(--cyan);}
-  .nav-right{display:flex;align-items:center;gap:12px;}
-  .lang-switch{
-    display:flex;border:1px solid var(--line-strong);border-radius:20px;
-    overflow:hidden;background:var(--bg-panel);
-  }
-  .lang-switch button{
-    border:none;background:transparent;padding:7px 12px;
-    font-family:var(--font-mono);font-size:0.75rem;font-weight:600;
-    color:var(--text-dimmer);cursor:pointer;transition:all .2s;
-  }
-  .lang-switch button.active{
-    background:var(--cyan);color:#fff;
-  }
-  .burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px;}
-  .burger span{width:22px;height:2px;background:var(--text);display:block;}
-  .mobile-menu{
-    position:fixed;top:0;right:0;bottom:0;width:78%;max-width:320px;
-    background:var(--bg-panel);border-left:1px solid var(--line);
-    padding:90px 30px 30px;z-index:250;
-    transform:translateX(100%);transition:transform .3s ease;
-    box-shadow:var(--shadow-lg);
-  }
-  .mobile-menu.open{transform:translateX(0);}
-  .mobile-menu ul{display:flex;flex-direction:column;gap:22px;}
-  .mobile-menu a{font-size:1.05rem;color:var(--text);}
-  .overlay{position:fixed;inset:0;background:rgba(26,31,46,0.35);z-index:240;opacity:0;pointer-events:none;transition:opacity .3s;}
-  .overlay.open{opacity:1;pointer-events:auto;}
-
-  /* ===== Hero ===== */
-  .hero{
-    padding:160px 0 110px;
-    background:
-      radial-gradient(ellipse 70% 55% at 15% 10%, rgba(124,58,237,0.08), transparent 60%),
-      radial-gradient(ellipse 55% 45% at 90% 20%, rgba(14,165,233,0.09), transparent 55%),
-      linear-gradient(180deg, var(--grad-a) 0%, var(--bg) 80%);
-    overflow:hidden;
-  }
-  .hero-inner{position:relative;z-index:2;max-width:740px;}
-  .hero h1{font-size:clamp(2.3rem,5.2vw,3.7rem);margin-bottom:20px;}
-  .hero h1 .accent{
-    background:linear-gradient(100deg, var(--cyan), var(--lilas));
-    -webkit-background-clip:text;background-clip:text;color:transparent;
-  }
-  .hero p.lead{font-size:1.1rem;max-width:520px;margin-bottom:34px;color:var(--text-dim);}
-  .hero-ctas{display:flex;gap:14px;flex-wrap:wrap;margin-bottom:50px;}
-  .hero-stats{display:flex;gap:36px;flex-wrap:wrap;}
-  .hero-stats div{border-left:2px solid var(--cyan);padding-left:14px;}
-  .hero-stats .num{font-family:var(--font-display);font-size:1.45rem;font-weight:700;display:block;color:var(--text);}
-  .hero-stats .lbl{font-size:0.8rem;color:var(--text-dimmer);}
-
-  .shard-field{position:absolute;inset:0;z-index:1;pointer-events:none;}
-  .shard{position:absolute;opacity:0;animation:shardIn 1.4s ease forwards, shardFloat 9s ease-in-out infinite;}
-  .shard svg{display:block;filter:drop-shadow(0 0 12px rgba(14,165,233,0.12));}
-  @keyframes shardIn{to{opacity:var(--op, 0.45);}}
-  @keyframes shardFloat{
-    0%,100%{transform:translateY(0) rotate(var(--r,0deg));}
-    50%{transform:translateY(-16px) rotate(calc(var(--r,0deg) + 5deg));}
-  }
-  @media (prefers-reduced-motion: reduce){
-    .shard{animation:shardIn 1.4s ease forwards;}
-  }
-
-  /* ===== Marquee ===== */
-  .marquee-wrap{
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-    background:var(--bg-panel);
-    overflow:hidden;padding:14px 0;
-  }
-  .marquee{display:flex;width:max-content;animation:scroll 26s linear infinite;}
-  .marquee span{
-    font-family:var(--font-mono);font-size:0.8rem;letter-spacing:0.12em;
-    text-transform:uppercase;color:var(--text-dimmer);
-    padding:0 26px;white-space:nowrap;
-  }
-  .marquee span.dot{color:var(--cyan);}
-  @keyframes scroll{from{transform:translateX(0);}to{transform:translateX(-50%);}}
-
-  /* ===== Services ===== */
-  .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;}
-  .service-card{
-    background:var(--bg-panel);border:1px solid var(--line);border-radius:var(--radius);
-    padding:28px 24px;transition:border-color .2s, transform .2s, box-shadow .2s;
-    box-shadow:var(--shadow);
-  }
-  .service-card:hover{border-color:rgba(14,165,233,0.35);transform:translateY(-3px);box-shadow:var(--shadow-lg);}
-  .service-card .icon{
-    width:44px;height:44px;border-radius:12px;
-    background:linear-gradient(135deg, rgba(14,165,233,0.12), rgba(124,58,237,0.10));
-    display:flex;align-items:center;justify-content:center;
-    font-size:1.25rem;margin-bottom:16px;
-  }
-  .service-card p{font-size:0.92rem;}
-
-  /* ===== Elite / Plateforme ===== */
-  .soon-card{
-    background:var(--bg-panel);
-    border:1px solid var(--line);
-    border-radius:var(--radius);
-    padding:34px;display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between;
-    margin-bottom:18px;box-shadow:var(--shadow);
-  }
-  .soon-card .txt{max-width:540px;}
-  .soon-tag{
-    display:inline-flex;align-items:center;gap:6px;
-    background:rgba(5,150,105,0.10);color:#059669;
-    font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;
-    padding:6px 12px;border-radius:20px;margin-bottom:12px;font-weight:600;
-  }
-  .soon-tag .pulse{width:6px;height:6px;border-radius:50%;background:#059669;animation:pulse 1.6s ease-in-out infinite;}
-  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
-  .soon-card h3{font-size:1.3rem;}
-  .soon-mini{
-    display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:28px;
-  }
-  .soon-mini .m{
-    background:var(--bg-panel);border:1px solid var(--line);border-radius:12px;
-    padding:16px 18px;font-size:0.85rem;color:var(--text-dim);
-    box-shadow:var(--shadow);
-  }
-  .soon-mini .m strong{display:block;color:var(--text);font-family:var(--font-display);font-size:0.95rem;margin-bottom:4px;}
-  .tag-progress{
-    display:inline-flex;align-items:center;gap:6px;
-    background:rgba(245,166,35,0.12);color:var(--amber);
-    font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;
-    padding:6px 12px;border-radius:20px;margin-bottom:12px;font-weight:600;
-  }
-
-  /* ===== Projets ===== */
-  .projets-grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px;}
-  .projet-card{
-    background:var(--bg-panel);border:1px solid var(--line);border-radius:var(--radius);
-    padding:30px;display:flex;flex-direction:column;justify-content:space-between;min-height:210px;
-    box-shadow:var(--shadow);
-  }
-  .projet-card .status{
-    font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase;
-    color:var(--cyan);margin-bottom:10px;display:block;
-  }
-  .projet-card .status.live{color:#059669;}
-  .projet-card .status.building{color:var(--amber);}
-  .projet-card.cta-card{
-    background:linear-gradient(135deg, #7C3AED, #5B21B6);
-    border-color:transparent;justify-content:center;align-items:flex-start;color:#fff;
-  }
-  .projet-card.cta-card h3,.projet-card.cta-card p{color:#fff;}
-  .projet-card.cta-card p{opacity:0.88;}
-  .projet-card .link{margin-top:16px;font-size:0.88rem;color:var(--cyan);font-weight:600;}
-  .projet-card.cta-card .link{color:#A5F3FC;}
-
-  /* ===== Contact ===== */
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start;}
-  .contact-methods a{
-    display:flex;align-items:center;gap:14px;
-    padding:15px 0;border-bottom:1px solid var(--line);
-    font-weight:600;transition:color .2s;
-  }
-  .contact-methods a:hover{color:var(--cyan);}
-  .contact-methods .ic{
-    width:38px;height:38px;border-radius:10px;background:var(--bg-panel-2);
-    display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex:none;
-  }
-  .form-card{background:var(--bg-panel);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow);}
-  .form-card label{display:block;font-size:0.82rem;color:var(--text-dimmer);margin-bottom:6px;margin-top:14px;}
-  .form-card label:first-child{margin-top:0;}
-  .form-card input, .form-card textarea{
-    width:100%;background:var(--bg);border:1px solid var(--line-strong);border-radius:10px;
-    padding:12px 14px;color:var(--text);font-family:var(--font-body);font-size:0.92rem;
-    resize:vertical;
-  }
-  .form-card input:focus, .form-card textarea:focus{outline:none;border-color:var(--cyan);}
-  .form-card button{width:100%;justify-content:center;margin-top:20px;border:none;}
-
-  /* ===== Footer ===== */
-  footer{border-top:1px solid var(--line);padding:46px 0 28px;background:var(--bg-panel);}
-  .footer-top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:30px;margin-bottom:32px;}
-  .footer-brand img{height:28px;margin-bottom:12px;}
-  .footer-brand p{font-size:0.85rem;max-width:260px;}
-  .footer-cols{display:flex;gap:56px;flex-wrap:wrap;}
-  .footer-col h4{font-family:var(--font-mono);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase;color:var(--text-dimmer);margin-bottom:12px;font-weight:600;}
-  .footer-col a{display:block;font-size:0.9rem;color:var(--text-dim);padding:4px 0;}
-  .footer-col a:hover{color:var(--cyan);}
-  .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:22px;border-top:1px solid var(--line);font-size:0.8rem;color:var(--text-dimmer);}
-  .footer-socials{display:flex;gap:12px;}
-  .footer-socials a{width:34px;height:34px;border-radius:50%;background:var(--bg-panel-2);display:flex;align-items:center;justify-content:center;transition:background .2s,color .2s;}
-  .footer-socials a:hover{background:var(--cyan);color:#fff;}
-
-  /* ===== Responsive ===== */
-  @media (max-width:900px){
-    nav, .nav-right .btn-ghost{display:none;}
-    .burger{display:flex;}
-    .services-grid{grid-template-columns:1fr 1fr;}
-    .projets-grid, .contact-grid{grid-template-columns:1fr;}
-    .soon-mini{grid-template-columns:1fr;}
-  }
-  @media (max-width:560px){
-    .services-grid{grid-template-columns:1fr;}
-    .section-pad{padding:72px 0;}
-    .hero{padding:140px 0 80px;}
-    .hero-stats{gap:22px;}
-    .soon-card{padding:24px 18px;}
-    .lang-switch{order:-1;}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="Compteur hors ligne de vitesse, distance et temps.">
+  <title>Motion — Compteur de déplacement</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-
-<header>
-  <div class="nav-wrap">
-    <a href="#accueil" class="brand"><img src="assets/fastek-logo-horizontal-light.svg" alt="FASTEK" id="logoImg"></a>
-    <nav>
-      <ul>
-        <li><a href="#services" data-i18n="nav_services">Services</a></li>
-        <li><a href="#logiciels" data-i18n="nav_logiciels">Logiciels &amp; Cours</a></li>
-        <li><a href="#projets" data-i18n="nav_projets">Projets</a></li>
-        <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-      </ul>
-    </nav>
-    <div class="nav-right">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-lang="fr" class="active">FR</button>
-        <button type="button" data-lang="en">EN</button>
-      </div>
-      <a href="https://wa.me/message/HUZMBTZ54Y5GD1" target="_blank" rel="noopener" class="btn btn-ghost" data-i18n="nav_devis">Demander un devis</a>
-      <button class="burger" id="burgerBtn" aria-label="Menu">
-        <span></span><span></span><span></span>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Motion">
+        <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+          <rect width="48" height="48" rx="12" fill="#07111f"/>
+          <path d="M9 31c7-14 15-14 23-14 3 0 5 1 8 3" fill="none" stroke="#20c7a2" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <span>MOTION</span>
+      </a>
+      <button id="settings-button" class="icon-button" type="button" aria-label="Paramètres">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.42 1.42-.06-.06a1.7 1.7 0 0 0-1.88-.34 1.7 1.7 0 0 0-1.04 1.56V20h-2v-.48A1.7 1.7 0 0 0 12.36 18a1.7 1.7 0 0 0-1.88.34l-.06.06-1.42-1.42.06-.06A1.7 1.7 0 0 0 9.4 15a1.7 1.7 0 0 0-1.56-1.04H7.36v-2h.48A1.7 1.7 0 0 0 9.4 10.92a1.7 1.7 0 0 0-.34-1.88l-.06-.06L10.42 7.56l.06.06A1.7 1.7 0 0 0 12.36 7.28a1.7 1.7 0 0 0 1.04-1.56V5.24h2v.48A1.7 1.7 0 0 0 16.44 7.28a1.7 1.7 0 0 0 1.88-.34l.06-.06 1.42 1.42-.06.06a1.7 1.7 0 0 0-.34 1.88 1.7 1.7 0 0 0 1.56 1.04h.48v2H20.9A1.7 1.7 0 0 0 19.4 15Z"/></svg>
       </button>
-    </div>
-  </div>
-</header>
+    </header>
 
-<div class="overlay" id="overlay"></div>
-<div class="mobile-menu" id="mobileMenu">
-  <ul>
-    <li><a href="#services" data-i18n="nav_services">Services</a></li>
-    <li><a href="#logiciels" data-i18n="nav_logiciels">Logiciels &amp; Cours</a></li>
-    <li><a href="#projets" data-i18n="nav_projets">Projets</a></li>
-    <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
-    <li><a href="https://wa.me/message/HUZMBTZ54Y5GD1" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="nav_devis">Demander un devis</a></li>
-  </ul>
-</div>
-
-<!-- ===== HERO ===== -->
-<section class="hero" id="accueil">
-  <div class="shard-field" id="shardField"></div>
-  <div class="container hero-inner">
-    <div class="eyebrow" data-i18n="hero_eyebrow">FASTEK · IA &amp; Ingénierie Logicielle</div>
-    <h1 data-i18n-html="hero_title">On transforme vos idées en <span class="accent">logiciels sécurisés et fonctionnels.</span></h1>
-    <p class="lead" data-i18n="hero_lead">Sites web, applications Android, logiciels sur mesure et automatisation — conçus et codés au Bénin, pensés pour fonctionner partout, même avec une connexion limitée.</p>
-    <div class="hero-ctas">
-      <a href="https://wa.me/message/HUZMBTZ54Y5GD1" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="hero_cta1">💬 Discuter de votre projet</a>
-      <a href="#services" class="btn btn-ghost" data-i18n="hero_cta2">Voir nos services</a>
-    </div>
-    <div class="hero-stats">
-      <div><span class="num">5</span><span class="lbl" data-i18n="stat1">Domaines de services</span></div>
-      <div><span class="num">100%</span><span class="lbl" data-i18n="stat2">Sur mesure</span></div>
-      <div><span class="num">0€</span><span class="lbl" data-i18n="stat3">Premier échange, sans engagement</span></div>
-    </div>
-  </div>
-</section>
-
-<div class="marquee-wrap">
-  <div class="marquee" id="marquee">
-    <!-- filled by JS -->
-  </div>
-</div>
-
-<!-- ===== SERVICES ===== -->
-<section class="services section-pad" id="services">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="serv_eyebrow">Ce qu'on fait</div>
-      <h2 data-i18n="serv_title">Cinq façons de faire avancer votre projet</h2>
-      <p data-i18n="serv_lead">Chaque projet est développé sur mesure — pas de template générique, une solution pensée pour votre besoin réel.</p>
-    </div>
-    <div class="services-grid">
-      <div class="service-card">
-        <div class="icon">🌐</div>
-        <h3 data-i18n="s1_title">Sites Web</h3>
-        <p data-i18n="s1_desc">Vitrines, blogs et plateformes sur mesure — rapides, responsives, et optimisés pour être trouvés.</p>
-      </div>
-      <div class="service-card">
-        <div class="icon">🛒</div>
-        <h3 data-i18n="s2_title">E-commerce</h3>
-        <p data-i18n="s2_desc">Boutiques en ligne complètes, du catalogue au paiement, adaptées aux moyens de paiement locaux.</p>
-      </div>
-      <div class="service-card">
-        <div class="icon">📱</div>
-        <h3 data-i18n="s3_title">Applications Android</h3>
-        <p data-i18n="s3_desc">Apps natives Kotlin, légères et fiables — pensées pour fonctionner même sur des téléphones d'entrée de gamme.</p>
-      </div>
-      <div class="service-card">
-        <div class="icon">🖥️</div>
-        <h3 data-i18n="s4_title">Logiciels Desktop</h3>
-        <p data-i18n="s4_desc">Outils métier sur mesure pour gérer, suivre et organiser votre activité au quotidien.</p>
-      </div>
-      <div class="service-card">
-        <div class="icon">⚙️</div>
-        <h3 data-i18n="s5_title">Automatisation</h3>
-        <p data-i18n="s5_desc">Scripts et intégrations qui suppriment les tâches répétitives et vous font gagner du temps.</p>
-      </div>
-      <div class="service-card" style="background:linear-gradient(135deg, rgba(14,165,233,0.06), rgba(124,58,237,0.06)); border-color:rgba(14,165,233,0.22);">
-        <div class="icon">💬</div>
-        <h3 data-i18n="s6_title">Un besoin différent ?</h3>
-        <p data-i18n="s6_desc">Décrivez-nous votre projet — s'il se code, on peut probablement le construire.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== LOGICIELS & COURS ===== -->
-<section class="section-pad" id="logiciels" style="background:var(--bg-panel-2);">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="log_eyebrow">Nos produits</div>
-      <h2 data-i18n="log_title">Logiciels &amp; plateforme d'apprentissage</h2>
-      <p data-i18n="log_lead">FASTEK développe aussi ses propres outils et contenus pour les rendre accessibles à tous.</p>
-    </div>
-
-    <!-- TGLD ELITE — accessible -->
-    <div class="soon-card">
-      <div class="txt">
-        <div class="soon-tag"><span class="pulse"></span> <span data-i18n="elite_tag">Disponible maintenant</span></div>
-        <h3 data-i18n="elite_title">TGLD ELITE — Développement Web</h3>
-        <p data-i18n="elite_desc">Apprends HTML, CSS, JavaScript et l'écosystème de production web, notion par notion — 318 notions. Méthode Comprendre → Pratiquer → Vérifier → Quiz → Valider.</p>
-      </div>
-      <a href="elite/index.html" target="_blank" rel="noopener" class="btn btn-primary" data-i18n="elite_cta">Accéder à TGLD ELITE →</a>
-    </div>
-
-    <!-- Plateforme élite — en cours -->
-    <div class="soon-card" style="border-color:rgba(245,166,35,0.3);">
-      <div class="txt">
-        <div class="tag-progress"><span data-i18n="plat_tag">En construction</span></div>
-        <h3 data-i18n="plat_title">Plateforme élite</h3>
-        <p data-i18n="plat_desc">Le grand projet : graphisme, bureautique, application Android et bien plus. La version web (développement) est déjà en ligne ; le reste arrive progressivement.</p>
-      </div>
-      <a href="#contact" class="btn btn-ghost" data-i18n="plat_cta">Être prévenu des nouveautés</a>
-    </div>
-
-    <div class="soon-mini">
-      <div class="m"><strong data-i18n="mini1_t">Logiciels FASTEK</strong><span data-i18n="mini1_d">Nos outils internes, bientôt en téléchargement libre.</span></div>
-      <div class="m"><strong data-i18n="mini2_t">Certificats de cours</strong><span data-i18n="mini2_d">Une attestation FASTEK à la fin de chaque parcours validé.</span></div>
-      <div class="m"><strong data-i18n="mini3_t">Accès mixte</strong><span data-i18n="mini3_d">Des compétences gratuites, d'autres en aperçu ou payantes.</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PROJETS ===== -->
-<section class="section-pad" id="projets">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="proj_eyebrow">Réalisations</div>
-      <h2 data-i18n="proj_title">Ce qu'on construit</h2>
-    </div>
-    <div class="projets-grid">
-      <div class="projet-card">
-        <div>
-          <span class="status live" data-i18n="proj1_status">● En ligne</span>
-          <h3 data-i18n="proj1_title">TGLD ELITE</h3>
-          <p data-i18n="proj1_desc">Plateforme d'apprentissage web — HTML, CSS, JavaScript, écosystème de production. 318 notions, progression séquentielle, éditeurs de code intégrés, console JS libre.</p>
+    <main>
+      <section class="dashboard" aria-label="Mesures de déplacement">
+        <div class="status-row">
+          <span id="status-pill" class="status-pill"><i></i> Prêt</span>
+          <span id="sensor-status" class="sensor-status">GPS en attente</span>
         </div>
-        <a href="elite/index.html" target="_blank" rel="noopener" class="link" data-i18n="proj1_link">Ouvrir TGLD ELITE →</a>
-      </div>
-      <div class="projet-card cta-card">
-        <div>
-          <h3 data-i18n="proj2_title">Votre projet, ici ?</h3>
-          <p data-i18n="proj2_desc">Chaque réalisation FASTEK commence par une conversation. Racontez-nous ce que vous voulez construire.</p>
+
+        <div class="speed-ring">
+          <div class="speed-content">
+            <span id="speed-value" class="speed-value">0</span>
+            <span class="speed-unit" id="speed-unit">km/h</span>
+          </div>
         </div>
-        <a href="#contact" class="link" data-i18n="proj2_link">Démarrer un projet →</a>
-      </div>
-    </div>
-  </div>
-</section>
 
-<!-- ===== CONTACT ===== -->
-<section class="section-pad" id="contact" style="background:var(--bg-panel-2);">
-  <div class="container">
-    <div class="section-head">
-      <div class="eyebrow" data-i18n="contact_eyebrow">Parlons-en</div>
-      <h2 data-i18n="contact_title">Un projet en tête ? Discutons-en.</h2>
-      <p data-i18n="contact_lead">Réponse rapide sur WhatsApp — c'est le moyen le plus direct de nous joindre.</p>
-    </div>
-    <div class="contact-grid">
-      <div class="contact-methods">
-        <a href="https://wa.me/message/HUZMBTZ54Y5GD1" target="_blank" rel="noopener">
-          <span class="ic">💬</span> <span data-i18n="contact_wa">WhatsApp — +229 01 64 40 94 45</span>
-        </a>
-        <a href="mailto:tgldivin@gmail.com">
-          <span class="ic">✉️</span> tgldivin@gmail.com
-        </a>
-        <a href="https://www.facebook.com/profile.php?id=61593721411328" target="_blank" rel="noopener">
-          <span class="ic">📘</span> <span data-i18n="contact_fb">FASTEK sur Facebook</span>
-        </a>
-      </div>
-
-      <div class="form-card">
-        <form id="contactForm">
-          <label for="nom" data-i18n="form_name">Votre nom</label>
-          <input type="text" id="nom" required data-i18n-placeholder="form_name_ph" placeholder="Ex : Aïcha Koné">
-          <label for="besoin" data-i18n="form_need">Décrivez votre besoin</label>
-          <textarea id="besoin" rows="4" required data-i18n-placeholder="form_need_ph" placeholder="Ex : Je veux un site vitrine pour mon entreprise..."></textarea>
-          <button type="submit" class="btn btn-primary" data-i18n="form_submit">Envoyer sur WhatsApp</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer>
-  <div class="container">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <img src="assets/fastek-logo-horizontal-light.svg" alt="FASTEK">
-        <p data-i18n="footer_tagline">IA &amp; ingénierie logicielle. Sites web, applications, logiciels et automatisation, conçus sur mesure.</p>
-      </div>
-      <div class="footer-cols">
-        <div class="footer-col">
-          <h4 data-i18n="footer_nav">Navigation</h4>
-          <a href="#services" data-i18n="nav_services">Services</a>
-          <a href="#logiciels" data-i18n="nav_logiciels">Logiciels &amp; Cours</a>
-          <a href="#projets" data-i18n="nav_projets">Projets</a>
-          <a href="#contact" data-i18n="nav_contact">Contact</a>
+        <div class="metrics">
+          <article>
+            <span class="metric-label">Distance</span>
+            <strong id="distance-value">0.00</strong>
+            <span id="distance-unit">km</span>
+          </article>
+          <article>
+            <span class="metric-label">Temps</span>
+            <strong id="time-value">00:00:00</strong>
+          </article>
+          <article>
+            <span class="metric-label">Moyenne</span>
+            <strong id="average-value">0</strong>
+            <span id="average-unit">km/h</span>
+          </article>
         </div>
-        <div class="footer-col">
-          <h4 data-i18n="footer_contact">Contact</h4>
-          <a href="https://wa.me/message/HUZMBTZ54Y5GD1" target="_blank" rel="noopener">WhatsApp</a>
-          <a href="mailto:tgldivin@gmail.com">tgldivin@gmail.com</a>
-          <a href="https://www.facebook.com/profile.php?id=61593721411328" target="_blank" rel="noopener">Facebook</a>
+
+        <div class="controls">
+          <button id="start-button" class="primary-button" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7V5Z"/></svg>
+            Démarrer
+          </button>
+          <button id="reset-button" class="secondary-button" type="button" disabled>
+            Réinitialiser
+          </button>
         </div>
-      </div>
-    </div>
-    <div class="footer-bottom">
-      <span data-i18n="footer_copy">© 2026 FASTEK — Tous droits réservés</span>
-      <div class="footer-socials">
-        <a href="https://www.facebook.com/profile.php?id=61593721411328" target="_blank" rel="noopener" aria-label="Facebook">📘</a>
-        <a href="https://wa.me/message/HUZMBTZ54Y5GD1" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
-        <a href="mailto:tgldivin@gmail.com" aria-label="Email">✉️</a>
-      </div>
-    </div>
+      </section>
+
+      <section class="history-section">
+        <div class="section-heading">
+          <h2>Sessions</h2>
+          <button id="clear-history" class="text-button" type="button">Effacer</button>
+        </div>
+        <div id="history-list" class="history-list">
+          <p class="empty-state">Aucune session enregistrée</p>
+        </div>
+      </section>
+    </main>
   </div>
-</footer>
 
-<script>
-(function(){
-  "use strict";
+  <dialog id="settings-dialog">
+    <form method="dialog" class="dialog-card">
+      <div class="dialog-heading">
+        <h2>Paramètres</h2>
+        <button class="icon-button" value="close" aria-label="Fermer">×</button>
+      </div>
+      <label>
+        Unité de vitesse
+        <select id="speed-unit-select">
+          <option value="kmh">km/h</option>
+          <option value="ms">m/s</option>
+        </select>
+      </label>
+      <label class="toggle-row">
+        <span>Conserver l’historique</span>
+        <input id="history-toggle" type="checkbox" checked>
+      </label>
+      <button class="primary-button dialog-save" value="save">Fermer</button>
+    </form>
+  </dialog>
 
-  /* ===== I18N ===== */
-  var STRINGS = {
-    fr: {
-      nav_services: "Services",
-      nav_logiciels: "Logiciels & Cours",
-      nav_projets: "Projets",
-      nav_contact: "Contact",
-      nav_devis: "Demander un devis",
-      hero_eyebrow: "FASTEK · IA & Ingénierie Logicielle",
-      hero_title: "On transforme vos idées en <span class=\"accent\">logiciels qui tournent.</span>",
-      hero_lead: "Sites web, applications Android, logiciels sur mesure et automatisation — conçus et codés au Bénin, pensés pour fonctionner partout, même avec une connexion limitée.",
-      hero_cta1: "💬 Discuter de votre projet",
-      hero_cta2: "Voir nos services",
-      stat1: "Domaines de services",
-      stat2: "Sur mesure",
-      stat3: "Premier échange, sans engagement",
-      marquee: ["IA & SOFTWARE ENGINEERING","SITES WEB","E-COMMERCE","APPLICATIONS ANDROID","LOGICIELS DESKTOP","AUTOMATISATION"],
-      serv_eyebrow: "Ce qu'on fait",
-      serv_title: "Cinq façons de faire avancer votre projet",
-      serv_lead: "Chaque projet est développé sur mesure — pas de template générique, une solution pensée pour votre besoin réel.",
-      s1_title: "Sites Web", s1_desc: "Vitrines, blogs et plateformes sur mesure — rapides, responsives, et optimisés pour être trouvés.",
-      s2_title: "E-commerce", s2_desc: "Boutiques en ligne complètes, du catalogue au paiement, adaptées aux moyens de paiement locaux.",
-      s3_title: "Applications Android", s3_desc: "Apps natives Kotlin, légères et fiables — pensées pour fonctionner même sur des téléphones d'entrée de gamme.",
-      s4_title: "Logiciels Desktop", s4_desc: "Outils métier sur mesure pour gérer, suivre et organiser votre activité au quotidien.",
-      s5_title: "Automatisation", s5_desc: "Scripts et intégrations qui suppriment les tâches répétitives et vous font gagner du temps.",
-      s6_title: "Un besoin différent ?", s6_desc: "Décrivez-nous votre projet — s'il se code, on peut probablement le construire.",
-      log_eyebrow: "Nos produits",
-      log_title: "Logiciels & plateforme d'apprentissage",
-      log_lead: "FASTEK développe aussi ses propres outils et contenus pour les rendre accessibles à tous.",
-      elite_tag: "Disponible maintenant",
-      elite_title: "TGLD ELITE — Développement Web",
-      elite_desc: "Apprends HTML, CSS, JavaScript et l'écosystème de production web, notion par notion — 318 notions. Méthode Comprendre → Pratiquer → Vérifier → Quiz → Valider.",
-      elite_cta: "Accéder à TGLD ELITE →",
-      plat_tag: "En construction",
-      plat_title: "Plateforme élite",
-      plat_desc: "Le grand projet : graphisme, bureautique, application Android et bien plus. La version web (développement) est déjà en ligne ; le reste arrive progressivement.",
-      plat_cta: "Être prévenu des nouveautés",
-      mini1_t: "Logiciels FASTEK", mini1_d: "Nos outils internes, bientôt en téléchargement libre.",
-      mini2_t: "Certificats de cours", mini2_d: "Une attestation FASTEK à la fin de chaque parcours validé.",
-      mini3_t: "Accès mixte", mini3_d: "Des compétences gratuites, d'autres en aperçu ou payantes.",
-      proj_eyebrow: "Réalisations",
-      proj_title: "Ce qu'on construit",
-      proj1_status: "● En ligne",
-      proj1_title: "TGLD ELITE",
-      proj1_desc: "Plateforme d'apprentissage web — HTML, CSS, JavaScript, écosystème de production. 318 notions, progression séquentielle, éditeurs de code intégrés, console JS libre.",
-      proj1_link: "Ouvrir TGLD ELITE →",
-      proj2_title: "Votre projet, ici ?",
-      proj2_desc: "Chaque réalisation FASTEK commence par une conversation. Racontez-nous ce que vous voulez construire.",
-      proj2_link: "Démarrer un projet →",
-      contact_eyebrow: "Parlons-en",
-      contact_title: "Un projet en tête ? Discutons-en.",
-      contact_lead: "Réponse rapide sur WhatsApp — c'est le moyen le plus direct de nous joindre.",
-      contact_wa: "WhatsApp — +229 01 64 40 94 45",
-      contact_fb: "FASTEK sur Facebook",
-      form_name: "Votre nom",
-      form_name_ph: "Ex : Aïcha Koné",
-      form_need: "Décrivez votre besoin",
-      form_need_ph: "Ex : Je veux un site vitrine pour mon entreprise...",
-      form_submit: "Envoyer sur WhatsApp",
-      footer_tagline: "IA & ingénierie logicielle. Sites web, applications, logiciels et automatisation, conçus sur mesure.",
-      footer_nav: "Navigation",
-      footer_contact: "Contact",
-      footer_copy: "© 2026 FASTEK — Tous droits réservés",
-      form_wa_prefix: "Bonjour FASTEK ! Je m'appelle"
-    },
-    en: {
-      nav_services: "Services",
-      nav_logiciels: "Software & Courses",
-      nav_projets: "Projects",
-      nav_contact: "Contact",
-      nav_devis: "Request a quote",
-      hero_eyebrow: "FASTEK · AI & Software Engineering",
-      hero_title: "We turn your ideas into <span class=\"accent\">software that works.</span>",
-      hero_lead: "Websites, Android apps, custom software and automation — designed and coded in Benin, built to work everywhere, even with limited connectivity.",
-      hero_cta1: "💬 Discuss your project",
-      hero_cta2: "See our services",
-      stat1: "Service areas",
-      stat2: "Custom-built",
-      stat3: "First chat, no commitment",
-      marquee: ["AI & SOFTWARE ENGINEERING","WEBSITES","E-COMMERCE","ANDROID APPS","DESKTOP SOFTWARE","AUTOMATION"],
-      serv_eyebrow: "What we do",
-      serv_title: "Five ways to move your project forward",
-      serv_lead: "Every project is built custom — no generic templates, a solution designed for your real need.",
-      s1_title: "Websites", s1_desc: "Showcases, blogs and custom platforms — fast, responsive, and optimized to be found.",
-      s2_title: "E-commerce", s2_desc: "Full online stores, from catalog to payment, adapted to local payment methods.",
-      s3_title: "Android Apps", s3_desc: "Native Kotlin apps, lightweight and reliable — built to work even on entry-level phones.",
-      s4_title: "Desktop Software", s4_desc: "Custom business tools to manage, track and organize your activity day to day.",
-      s5_title: "Automation", s5_desc: "Scripts and integrations that remove repetitive tasks and save you time.",
-      s6_title: "A different need?", s6_desc: "Tell us about your project — if it can be coded, we can probably build it.",
-      log_eyebrow: "Our products",
-      log_title: "Software & learning platform",
-      log_lead: "FASTEK also builds its own tools and content to make them accessible to everyone.",
-      elite_tag: "Available now",
-      elite_title: "TGLD ELITE — Web Development",
-      elite_desc: "Learn Web History, HTML, CSS, JavaScript and hosting, one concept at a time. Method: Understand → Practice → Verify → Quiz → Validate.",
-      elite_cta: "Open TGLD ELITE →",
-      plat_tag: "Under construction",
-      plat_title: "Plateforme élite",
-      plat_desc: "The big project: graphic design, office skills, Android app and more. The web version (development) is already live; the rest is coming progressively.",
-      plat_cta: "Get notified of updates",
-      mini1_t: "FASTEK Software", mini1_d: "Our internal tools, coming soon as free downloads.",
-      mini2_t: "Course certificates", mini2_d: "A FASTEK certificate at the end of each validated path.",
-      mini3_t: "Mixed access", mini3_d: "Some skills free, others in preview or paid.",
-      proj_eyebrow: "Work",
-      proj_title: "What we're building",
-      proj1_status: "● Live",
-      proj1_title: "TGLD ELITE",
-      proj1_desc: "Web learning platform — Web History, HTML, CSS, JavaScript, Hosting. 82 topics, sequential progression, built-in code editors.",
-      proj1_link: "Open TGLD ELITE →",
-      proj2_title: "Your project, here?",
-      proj2_desc: "Every FASTEK project starts with a conversation. Tell us what you want to build.",
-      proj2_link: "Start a project →",
-      contact_eyebrow: "Let's talk",
-      contact_title: "Have a project in mind? Let's discuss it.",
-      contact_lead: "Quick replies on WhatsApp — the most direct way to reach us.",
-      contact_wa: "WhatsApp — +229 01 64 40 94 45",
-      contact_fb: "FASTEK on Facebook",
-      form_name: "Your name",
-      form_name_ph: "e.g. Aïcha Koné",
-      form_need: "Describe your need",
-      form_need_ph: "e.g. I need a showcase website for my business...",
-      form_submit: "Send via WhatsApp",
-      footer_tagline: "AI & software engineering. Websites, apps, software and automation, custom-built.",
-      footer_nav: "Navigation",
-      footer_contact: "Contact",
-      footer_copy: "© 2026 FASTEK — All rights reserved",
-      form_wa_prefix: "Hello FASTEK! My name is"
-    }
-  };
-
-  var LANG_KEY = "fastek_lang";
-  var currentLang = (function(){
-    try{
-      var s = localStorage.getItem(LANG_KEY);
-      if(s && STRINGS[s]) return s;
-    }catch(e){}
-    return "fr";
-  })();
-
-  function applyLang(lang){
-    currentLang = lang;
-    try{ localStorage.setItem(LANG_KEY, lang); }catch(e){}
-    document.documentElement.lang = lang;
-    var dict = STRINGS[lang] || STRINGS.fr;
-
-    document.querySelectorAll("[data-i18n]").forEach(function(el){
-      var key = el.getAttribute("data-i18n");
-      if(dict[key] !== undefined) el.textContent = dict[key];
-    });
-    document.querySelectorAll("[data-i18n-html]").forEach(function(el){
-      var key = el.getAttribute("data-i18n-html");
-      if(dict[key] !== undefined) el.innerHTML = dict[key];
-    });
-    document.querySelectorAll("[data-i18n-placeholder]").forEach(function(el){
-      var key = el.getAttribute("data-i18n-placeholder");
-      if(dict[key] !== undefined) el.placeholder = dict[key];
-    });
-
-    // Marquee
-    var mq = document.getElementById("marquee");
-    if(mq && dict.marquee){
-      var items = dict.marquee.concat(dict.marquee); // double for loop
-      mq.innerHTML = items.map(function(t){
-        return '<span>' + t + ' <span class="dot">◆</span></span>';
-      }).join("");
-    }
-
-    // Lang buttons
-    document.querySelectorAll(".lang-switch button").forEach(function(btn){
-      btn.classList.toggle("active", btn.getAttribute("data-lang") === lang);
-    });
-
-    // Meta
-    var title = lang === "en"
-      ? "FASTEK — AI & Software Engineering"
-      : "FASTEK — IA & Ingénierie Logicielle";
-    document.title = title;
-    var meta = document.querySelector('meta[name="description"]');
-    if(meta){
-      meta.content = lang === "en"
-        ? "FASTEK builds websites, Android apps, custom software and automation solutions. AI & software engineering, from Benin and beyond."
-        : "FASTEK conçoit des sites web, applications Android, logiciels sur mesure et solutions d'automatisation. IA & ingénierie logicielle, au Bénin et au-delà.";
-    }
-  }
-
-  document.querySelectorAll(".lang-switch button").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      applyLang(btn.getAttribute("data-lang"));
-    });
-  });
-
-  applyLang(currentLang);
-
-  /* ===== Menu mobile ===== */
-  var burger = document.getElementById("burgerBtn");
-  var mobileMenu = document.getElementById("mobileMenu");
-  var overlay = document.getElementById("overlay");
-  function toggleMenu(open){
-    mobileMenu.classList.toggle("open", open);
-    overlay.classList.toggle("open", open);
-  }
-  burger.addEventListener("click", function(){ toggleMenu(!mobileMenu.classList.contains("open")); });
-  overlay.addEventListener("click", function(){ toggleMenu(false); });
-  document.querySelectorAll(".mobile-menu a").forEach(function(a){
-    a.addEventListener("click", function(){ toggleMenu(false); });
-  });
-
-  /* ===== Formulaire → WhatsApp ===== */
-  document.getElementById("contactForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var nom = document.getElementById("nom").value.trim();
-    var besoin = document.getElementById("besoin").value.trim();
-    var prefix = (STRINGS[currentLang] && STRINGS[currentLang].form_wa_prefix) || STRINGS.fr.form_wa_prefix;
-    var texte = prefix + " " + nom + ". " + besoin;
-    var url = "https://wa.me/message/HUZMBTZ54Y5GD1?text=" + encodeURIComponent(texte);
-    window.open(url, "_blank");
-  });
-
-  /* ===== Shards décoratifs ===== */
-  var shardField = document.getElementById("shardField");
-  var shardPaths = [
-    '<polygon points="0,0 34,0 26,14 8,14" fill="currentColor"/>',
-    '<polygon points="0,20 24,20 18,32 6,32" fill="currentColor"/>',
-    '<polygon points="4,0 16,0 4,46 0,46" fill="currentColor"/>'
-  ];
-  var colors = ["#0EA5E9", "#7C3AED", "#1A1F2E"];
-  var positions = [
-    {top:"12%", left:"5%", size:64, op:0.35, r:-8, delay:0},
-    {top:"60%", left:"2%", size:46, op:0.22, r:14, delay:0.3},
-    {top:"18%", left:"88%", size:80, op:0.28, r:20, delay:0.5},
-    {top:"68%", left:"82%", size:54, op:0.2, r:-14, delay:0.8},
-    {top:"40%", left:"93%", size:36, op:0.32, r:6, delay:1.0},
-    {top:"82%", left:"38%", size:40, op:0.18, r:-8, delay:0.6}
-  ];
-  positions.forEach(function(p, i){
-    var wrap = document.createElement("div");
-    wrap.className = "shard";
-    wrap.style.top = p.top;
-    wrap.style.left = p.left;
-    wrap.style.setProperty("--op", p.op);
-    wrap.style.setProperty("--r", p.r + "deg");
-    wrap.style.animationDelay = p.delay + "s, " + p.delay + "s";
-    wrap.style.color = colors[i % colors.length];
-    wrap.innerHTML = '<svg width="' + p.size + '" height="' + p.size + '" viewBox="0 0 40 46">' + shardPaths[i % shardPaths.length] + "</svg>";
-    shardField.appendChild(wrap);
-  });
-})();
-</script>
-<script src="chatbot.js" defer></script>
-
+  <script src="app.js"></script>
 </body>
 </html>

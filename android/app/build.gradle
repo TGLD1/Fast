@@ -1,0 +1,35 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.fastek.motion"
+    compileSdk 35
+
+    defaultConfig {
+        applicationId "com.fastek.motion"
+        minSdk 23
+        targetSdk 35
+        versionCode 1
+        versionName "1.0.0"
+    }
+
+    sourceSets {
+        main.assets.srcDir("$buildDir/generated/webAssets")
+    }
+}
+
+def webRoot = rootProject.projectDir.parentFile
+def webAssets = layout.buildDirectory.dir("generated/webAssets")
+
+tasks.register("copyWebAssets", Sync) {
+    from(webRoot) {
+        include "index.html", "styles.css", "app.js", "manifest.json", "sw.js"
+        include "assets/icon.svg"
+    }
+    into(webAssets.map { it.dir("www") })
+}
+
+tasks.named("preBuild").configure {
+    dependsOn("copyWebAssets")
+}

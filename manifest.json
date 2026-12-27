@@ -1,0 +1,18 @@
+{
+  "name": "Motion — Compteur hors ligne",
+  "short_name": "Motion",
+  "description": "Mesure hors ligne de la vitesse, de la distance et du temps de déplacement.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#07111f",
+  "theme_color": "#07111f",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
